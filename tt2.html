@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body {
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f0f2f5;
+        }
+        .get {
+            width: 400px; 
+            background-color: orange;
+            border: 2px solid black;
+            text-align: center;
+            padding: 30px;
+            box-sizing: border-box;
+            border-radius: 10px; 
+        }
+        input {
+            width: 80%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            border: 1px solid gray;
+        }
+        button {
+            padding: 10px 30px;
+            background-color: black;
+            color: white;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="get">
+        <h2>Login Form</h2>
+        <input type="text" placeholder="Username" id="una">
+        <input type="password" placeholder="Password (min 7 chars)" id="paa">
+        <input type="email" placeholder="Email (abc@xyz.com)" id="em">
+        <input type="number" placeholder="Phone Number" id="ph">
+        <br>
+        <button onclick="validate()">Login</button>
+    </div>
+
+    <script>
+        function validate() {
+            var nam = document.getElementById("una").value;
+            var paaa = document.getElementById("paa").value;
+            var ema = document.getElementById("em").value;
+            var phn = document.getElementById("ph").value;
+
+            if(nam === "" || paaa === "" || ema === "" || phn === "") {
+                alert("Fill Up All Information.");
+            } 
+            else if(paaa.length < 7 || !paaa.includes("@")) {
+                alert("Enter 7 Number Password With @ spesiol Symbol.");
+            }
+            else if(!ema.includes("@") || !ema.includes(".")) {
+                alert("Enter valid email @.");
+            }
+            else if(phn.length !== 10) {
+                alert("Enter 10 Digit Number.");
+            }
+            else {
+                alert("Success! My Task2 is complete .");
+                console.log("Details:", {nam, ema, phn});
+            }
+        }
+    </script>
+</body>
+</html>
